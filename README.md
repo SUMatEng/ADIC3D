@@ -36,9 +36,21 @@ In order to use this runme.m file Sample 1 (35mm lens) or 5 of the Stereo DIC ch
 ### How to determine calibration data:
 ADIC3D expects calibration targets to be input which are consistent with the requirements of MATLAB's estimateCameraParameters function. It is recommended to use Multi-DIC's STEP1_CalcDLTparameters function to determine the location of calibration targets in the calibration images. Here for the runme example file calibration data is provided in the "CT_S1_35_raw.mat" and "CT_S5_raw.mat" files for Sample 1 and 5 of the Stereo DIC Challenge respectively.
 
+### MATLAB version and calibration objects:
+ADIC3D requires MATLAB R2022b or later with the Computer Vision Toolbox. From R2022b the toolbox uses the premultiply convention: the intrinsic matrix is `K` (the transpose of the legacy `IntrinsicMatrix`) and the relative orientation of the cameras is stored in `PoseCamera2`, a `rigidtform3d` object that replaces `RotationOfCamera2` and `TranslationOfCamera2`. `PoseCamera2` maps camera 1 coordinates to camera 2 coordinates (X2 = R*X1 + t), with R equal to the transpose of the legacy `RotationOfCamera2` and t equal to the legacy `TranslationOfCamera2`. CSTrans therefore builds the camera matrices as Q1 = K1*[I, 0] and Q2 = K2*[R, t]. Do not convert `PoseCamera2` with `pose2extr`, which inverts the transformation and corrupts the triangulated positions without raising an error.
+
+Calibration can be supplied in two ways:
+* As calibration targets, `WorldCTs` (M-by-2) and `ImgCTs` (M-by-2-by-P-by-2), in which case CSTrans calls `estimateCameraParameters` (with the image size of the analysed images).
+* As a `stereoParameters` object, for example exported from MATLAB's Stereo Camera Calibrator app, passed as `WorldCTs` (`ImgCTs` is then ignored, e.g. `ADIC3D(...,stereoParams,[])`).
+
 ## License:
 Note that use of this code (ADIC3D and all its sub-functions) falls under the GNU GENERAL PUBLIC LICENSE Version 3. Furthermore, note that in the case of using this code for works related to publications (scientific or otherwise) requires citing of the source paper (citation given below).
 
 ## Citing ADIC3D:
 Atkinson, D.; Becker, T.H. Stereo Digital Image Correlation in MATLAB. Appl. Sci. 2021, 11, 4904. 
 Paper can be accessed at: https://doi.org/10.3390/app11114904
+
+## List of changes:
+* CSTrans uses the R2022b+ calibration API (`K`, `PoseCamera2`) instead of the legacy `IntrinsicMatrix`, `RotationOfCamera2` and `TranslationOfCamera2` properties, and accepts a `stereoParameters` object from the Stereo Camera Calibrator app.
+* ADIC3D no longer preallocates `DispTrans.CamParams` with a placeholder `stereoParameters` object built from a zero rotation matrix through the legacy four-argument constructor.
+* Fixed `clear XosX, XosY;` in ADIC3D, which cleared only `XosX` and printed `XosY`.

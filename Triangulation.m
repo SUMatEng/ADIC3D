@@ -11,7 +11,7 @@ for i=1:size(pts1,2)
 	B2=R2*B1*R1'; % Equation (38)
 	phi_1=B2(2,2); phi_2=B2(2,3); phi_3=B2(3,2); phi_4=B2(3,3);
 	p=[- phi_4*phi_1^2*phi_3*e1(3)^4 + phi_2*phi_1*phi_3^2*e1(3)^4, phi_1^4 + 2*phi_1^2*phi_3^2*e2(3)^2 - phi_1^2*phi_4^2*e1(3)^4 + phi_2^2*phi_3^2*e1(3)^4 + phi_3^4*e2(3)^4, 4*phi_1^3*phi_2 - 2*phi_1^2*phi_3*phi_4*e1(3)^2 + 4*phi_1^2*phi_3*phi_4*e2(3)^2 + 2*phi_1*phi_2*phi_3^2*e1(3)^2 + 4*phi_1*phi_2*phi_3^2*e2(3)^2 - phi_1*phi_2*phi_4^2*e1(3)^4 + phi_2^2*phi_3*phi_4*e1(3)^4 + 4*phi_3^3*phi_4*e2(3)^4, 6*phi_1^2*phi_2^2 - 2*phi_1^2*phi_4^2*e1(3)^2 + 2*phi_1^2*phi_4^2*e2(3)^2 + 8*phi_1*phi_2*phi_3*phi_4*e2(3)^2 + 2*phi_2^2*phi_3^2*e1(3)^2 + 2*phi_2^2*phi_3^2*e2(3)^2 + 6*phi_3^2*phi_4^2*e2(3)^4, - phi_1^2*phi_3*phi_4 + 4*phi_1*phi_2^3 + phi_1*phi_2*phi_3^2 - 2*phi_1*phi_2*phi_4^2*e1(3)^2 + 4*phi_1*phi_2*phi_4^2*e2(3)^2 + 2*phi_2^2*phi_3*phi_4*e1(3)^2 + 4*phi_2^2*phi_3*phi_4*e2(3)^2 + 4*phi_3*phi_4^3*e2(3)^4, - phi_1^2*phi_4^2 + phi_2^4 + phi_2^2*phi_3^2 + 2*phi_2^2*phi_4^2*e2(3)^2 + phi_4^4*e2(3)^4, phi_3*phi_2^2*phi_4 - phi_1*phi_2*phi_4^2];
-	r=roots(p); % determine roots of polynomial of Equation (43)
+	r=roots(p.*(abs(p)>eps*max(abs(p)))); % determine roots of polynomial of Equation (43)
 	r=r(imag(r)==0);
 	Ds=r.^2./(1+(r.*e1(3)).^2)+(phi_3.*r+phi_4).^2./((phi_1.*r +phi_2).^2+e2(3)^2*(phi_3.*r+phi_4).^2); % Equation (42)
 	[t]=min(Ds);

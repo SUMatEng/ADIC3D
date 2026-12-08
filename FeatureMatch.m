@@ -2,7 +2,7 @@ function [P]=FeatureMatch(PD,d,F,G,SubExtract)
 if exist('vl_sift')~=3, fprintf('\nError occurred, please setup the VLFeat library required for SIFT feature matching (algorithm can be found at: https://www.vlfeat.org\n'); end; time_before_sift=toc;
 [xk1,d1] = vl_sift(im2single(uint8(255 * F)));
 [xk2,d2] = vl_sift(im2single(uint8(255 * G)));
-KptsInVacinity=((abs(PD(d).Xos(2,:)-xk1(2,:)')<=PD(d).SubSize /2) +(abs(PD(d).Xos(1,:)-xk1(1,:)')<=PD(d).SubSize/2))==2;
+KptsInVacinity=(abs(PD(d).Xos(2,:)-xk1(2,:)')<=PD(d).SubSize /2) &(abs(PD(d).Xos(1,:)-xk1(1,:)')<=PD(d).SubSize/2);
 xk1=xk1(:,sum(KptsInVacinity,2)>=1); d1=d1(:,sum(KptsInVacinity,2)>=1);
 [matches, scores] = vl_ubcmatch(d1, d2,1.25);
 	xk1=xk1(1:2,matches(1,:))';	xk2=xk2(1:2,matches(2,:))';

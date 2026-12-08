@@ -7,7 +7,7 @@ for d=2:n, tic; % outer loop
 	if any([RefStrat==1,d==2])
 		F=im2double(imread(FileNames{d-1}));
 		if all(PD(d).ImgFilt), F=imgaussfilt(F,PD(d).ImgFilt(1) ,'FilterSize',PD(d).ImgFilt(2)); end
-		[dFdx,dFdy]=imgradientxy(F,'prewitt');
+		[dFdx,dFdy]=imgradientxy(F,'prewitt'); dFdx=dFdx/6; dFdy=dFdy/6;
 		PD(d).Xos(1,:)=PD(d-1).Xos(1,:)+fix(PD(d-1).P(1,:));
 		PD(d).Xos(2,:)=PD(d-1).Xos(2,:)+fix(PD(d-1).P(7,:));
 		[PD(d).P(1,:),PD(d).P(7,:)]=arrayfun(@(XosX,XosY,SubSize )PCM(F,G,SubSize,XosX,XosY,SubExtract),PD(d).Xos(1,:), PD(d).Xos(2,:),PD(d).SubSize); % Section 3.4.1

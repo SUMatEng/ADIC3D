@@ -14,7 +14,7 @@ for i=1:size(pts1,2)
 	r=roots(p.*(abs(p)>eps*max(abs(p)))); % determine roots of polynomial of Equation (43)
 	r=r(imag(r)==0);
 	Ds=r.^2./(1+(r.*e1(3)).^2)+(phi_3.*r+phi_4).^2./((phi_1.*r +phi_2).^2+e2(3)^2*(phi_3.*r+phi_4).^2); % Equation (42)
-	[t]=min(Ds);
+	[~,k]=min(Ds); t=r(k);
 	pts1temp=T1inv*R1'*[t^2*e1(3); t; t^2*e1(3)^2+1]; % Equation (44)
 	pts2temp=T2inv*R2'*[e2(3)*(phi_3*t+phi_4)^2; -(phi_1*t+phi_2)*(phi_3*t+phi_4); (phi_1*t+phi_2)^2+e2(3)^2*(phi_3*t+phi_4)^2]; % Equation (45)
 	ptsOut1=pts1temp(1:2)./pts1temp(3); ptsOut2=pts2temp(1:2)./pts2temp(3);

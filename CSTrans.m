@@ -1,7 +1,7 @@
 function RD=CSTrans(n,RD,WorldCTs,ImgCTs,RefStrat)
 CamParams=estimateCameraParameters(ImgCTs,WorldCTs, 'NumRadialDistortionCoefficients',2); % Section 2.2
-Q1=[CamParams.CameraParameters1.IntrinsicMatrix',[0; 0; 0]]*[[eye(3), [0;0;0]]; 0, 0, 0, 1];
-Q2=[CamParams.CameraParameters2.IntrinsicMatrix',[0; 0; 0]]*[[CamParams.RotationOfCamera2', CamParams.TranslationOfCamera2']; 0, 0, 0, 1];
+Q1=[CamParams.CameraParameters1.K,[0; 0; 0]]*[[eye(3), [0;0;0]]; 0, 0, 0, 1];
+Q2=[CamParams.CameraParameters2.K,[0; 0; 0]]*[[CamParams.PoseCamera2.R, CamParams.PoseCamera2.Translation']; 0, 0, 0, 1];
 B=CamParams.FundamentalMatrix;
 for d=1:n, tic
 	Xds1=RD.ProcData1(d).Xos+[RD.ProcData1(d).P(1,:); RD.ProcData1(d).P(7,:)]; % Equation (49)

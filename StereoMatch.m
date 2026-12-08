@@ -5,7 +5,7 @@ if all(RD.ProcData1(1).ImgFilt), F=imgaussfilt(F, RD.ProcData1(1).ImgFilt(1),'Fi
 G=im2double(imread(ImNames2{1}));
 if all(RD.ProcData1(1).ImgFilt), G=imgaussfilt(G, RD.ProcData1(1).ImgFilt(1),'FilterSize', RD.ProcData1(1).ImgFilt(2)); end
 InterpCoef=griddedInterpolant({1:1:size(G,1),1:1:size(G,2)}, G, 'spline');
-[dFdx,dFdy]=imgradientxy(F, 'prewitt');
+[dFdx,dFdy]=imgradientxy(F, 'prewitt'); dFdx=dFdx/6; dFdy=dFdy/6;
 P=FeatureMatch(RD.ProcData1,1,F,G,SubExtract); % Section 3.3.2
 C=NaN(1,size(P,2)); Iter=NaN(1,size(P,2)); StopVal=NaN(1,size(P,2));
 for q=1:size(P,2) % can be changed to parfor for parallel processing

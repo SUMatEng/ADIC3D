@@ -1,10 +1,10 @@
 function [P]=FeatureMatch(PD,d,F,G,SubExtract)
-if exist('vl_sift')~=3, fprintf('\nError occurred, please setup the VLFeat library required for SIFT feature matching (algorithm can be found at: https://www.vlfeat.org\n'); end; time_before_sift=toc;
-[xk1,d1] = vl_sift(im2single(uint8(255 * F)));
-[xk2,d2] = vl_sift(im2single(uint8(255 * G)));
+time_before_sift=toc;
+[d1,xk1] = extractFeatures(F,detectSIFTFeatures(F)); xk1=xk1.Location'; d1=d1';
+[d2,xk2] = extractFeatures(G,detectSIFTFeatures(G)); xk2=xk2.Location'; d2=d2';
 KptsInVacinity=(abs(PD(d).Xos(2,:)-xk1(2,:)')<=PD(d).SubSize /2) &(abs(PD(d).Xos(1,:)-xk1(1,:)')<=PD(d).SubSize/2);
 xk1=xk1(:,sum(KptsInVacinity,2)>=1); d1=d1(:,sum(KptsInVacinity,2)>=1);
-[matches, scores] = vl_ubcmatch(d1, d2,1.25);
+matches = matchFeatures(d1',d2','MaxRatio',0.8,'MatchThreshold',100,'Unique',false)';
 	xk1=xk1(1:2,matches(1,:))';	xk2=xk2(1:2,matches(2,:))';
 relevantKpts=knnsearch(xk1,PD(d).Xos','K',20);
 RansacModel=@(kpts) [[kpts(:,1) kpts(:,2) ones(size(kpts(:,1) ,1),1)]\kpts(:,3)-[1; 0; 0];[kpts(:,1) kpts(:,2) ones(size (kpts(:,1),1),1)]\kpts(:,4)-[0; 1; 0]]; % solves for affine transformation parameters of Equation (29)

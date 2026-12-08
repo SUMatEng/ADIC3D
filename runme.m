@@ -1,7 +1,5 @@
 function runme
 	current_folder=pwd;
-	addpath(fullfile(current_folder,'vlfeat-0.9.21'))
-	if exist('vl_sift')~=3, run(fullfile(current_folder,'vlfeat-0.9.21\toolbox\vl_setup')); fprintf('\nVLFeats vl_sift and vl_ubcmatch functions were not availabe, the required packages have been loaded (algorithm can be found at: https://www.vlfeat.org\n'); end
 
 	[FileName,PathName] = uigetfile({'*.*'},'Select the images to analyse','MultiSelect','on',fullfile(current_folder,'Stereo_DIC_Challenge')); % choose images to correlate
 

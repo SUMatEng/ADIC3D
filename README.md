@@ -44,6 +44,7 @@ Atkinson, D.; Becker, T.H. Stereo Digital Image Correlation in MATLAB. Appl. Sci
 Paper can be accessed at: https://doi.org/10.3390/app11114904
 
 ## List of changes:
+December 2026 update by T.H. Becker and Claude (Anthropic):
 * CSTrans and ADIC3D have been updated for the calibration objects of MATLAB R2022b and later (premultiply convention), which is now the minimum version required: `K` replaces `IntrinsicMatrix'`, and `PoseCamera2.R` and `PoseCamera2.Translation` replace `RotationOfCamera2'` and `TranslationOfCamera2`. Note that `PoseCamera2` transforms coordinates from the camera 1 CS to the camera 2 CS and must not be inverted (e.g. with `pose2extr`).
 * Triangulation sets polynomial coefficients of Equation (43) that are below machine precision, relative to the largest coefficient, to zero before the roots are determined. This avoids failure when the epipole of the first camera lies at infinity; results are otherwise unchanged.
 * Line 17 of Triangulation now selects the root of Equation (43) at which Equation (42) is a minimum (`[~,k]=min(Ds); t=r(k);`). The published line, `[t]=min(Ds);`, assigned the minimum value of Equation (42) to t.
